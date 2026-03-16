@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       BLACK SAIL PHOTOGRAPHY — WEBSITE
+       ============================================================
+       HOW TO EDIT THIS FILE:
+       1. Open this file in any text editor (Notepad, VS Code, etc.)
+       2. Look for lines marked with 👉 EDIT: — those are your fields
+       3. Replace the placeholder text between the tags
+       4. Save and upload to your hosting platform
+       ============================================================ -->
+
+  <!-- 👉 EDIT: Change the browser tab title -->
+  <title>Black Sail — Photography | Dhaka, Bangladesh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --white:      #FDFCFB;
+      --paper:      #F7F4F0;
+      --paper-dark: #EDE8E1;
+      --ink:        #1C1917;
+      --ink-soft:   #57534E;
+      --ink-faint:  #A8A29E;
+      --sail:       #7C6A56;      /* warm taupe — Black Sail accent */
+      --sail-light: #C4AE96;
+      --sail-bg:    #F0EBE4;
+      --sand:       #E8DFD4;
+      --radius:     2px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== EDITABLE HIGHLIGHT (visible in browser for your reference) ===== */
+    /* Remove this block after you've filled in all your details */
+    .editable {
+      background: rgba(255, 200, 100, 0.18);
+      border-bottom: 1.5px dashed #C9A040;
+      cursor: text;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; font-weight: 400; line-height: 1.15; }
+    .serif { font-family: 'Playfair Display', serif; }
+
+    /* ===== LAYOUT ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; }
+    .section-pad { padding: 7rem 0; }
+    .section-pad-sm { padding: 5rem 0; }
+
+    /* ===== LABEL ===== */
+    .label {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--sail); font-weight: 500;
+    }
+    .label::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--sail);
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider { border: none; border-top: 1px solid var(--paper-dark); }
+
+    /* ===== BUTTON ===== */
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 500; font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s ease; cursor: pointer; border: none;
+    }
+    .btn-dark {
+      background: var(--ink); color: var(--white);
+    }
+    .btn-dark:hover { background: var(--sail); }
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+    /* ===== FADE UP ANIMATION ===== */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.45s; }
+
+    /* ================================================
+       NAV
+    ================================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(253,252,251,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.4s ease, padding 0.4s ease;
+      padding: 1.5rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    nav.scrolled {
+      border-color: var(--paper-dark);
+      padding: 1rem 2.5rem;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; letter-spacing: 0.12em;
+      color: var(--ink); font-weight: 400;
+    }
+    .nav-logo span { color: var(--sail); }
+    .nav-links {
+      display: flex; align-items: center; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--ink-soft); font-weight: 400;
+      transition: color 0.3s ease; position: relative;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-book {
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      background: var(--ink); color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      transition: background 0.3s ease !important;
+    }
+    .nav-book:hover { background: var(--sail) !important; }
+    .nav-ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-ham span { display: block; width: 24px; height: 1px; background: var(--ink); transition: all 0.3s; }
+
+    /* ================================================
+       HERO
+    ================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: flex-end;
+      padding-bottom: 6rem;
+      position: relative;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(196,174,150,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(124,106,86,0.08) 0%, transparent 50%),
+        var(--paper);
+    }
+    /* Decorative circle */
+    .hero-circle {
+      position: absolute; top: 8%; right: 8%;
+      width: min(42vw, 520px); aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--sand);
+      opacity: 0.55;
+    }
+    /* Photo placeholder grid */
+    .hero-photos {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: 48%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+    }
+    .hero-photo-slot {
+      background: var(--paper-dark);
+      overflow: hidden; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-photo-slot img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .hero-photo-slot:hover img { transform: scale(1.04); }
+    /* Placeholder when no image */
+    .photo-placeholder {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 0.5rem;
+      color: var(--ink-faint); text-align: center; padding: 1rem;
+    }
+    .photo-placeholder svg { opacity: 0.35; }
+    .photo-placeholder p { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
+    /* Gradient mask over photos */
+    .hero-mask {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 48%;
+      background: linear-gradient(to right, var(--paper) 0%, transparent 35%);
+      z-index: 1; pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 600px;
+    }
+    .hero-tag { margin-bottom: 2rem; }
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 400; line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: italic; color: var(--sail); }
+    .hero-sub {
+      font-size: 0.95rem; color: var(--ink-soft);
+      max-width: 420px; margin-bottom: 2.5rem; line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .hero-scroll span {
+      font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .scroll-bar {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--sail), transparent);
+      animation: scrollAnim 2s ease infinite;
+    }
+    @keyframes scrollAnim {
+      0%,100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(0.7); }
+    }
+
+    /* ================================================
+       ABOUT
+    ================================================ */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 6rem; align-items: center;
+    }
+    .about-visual { position: relative; }
+    .about-img-wrap {
+      aspect-ratio: 3/4;
+      background: var(--paper);
+      overflow: hidden; position: relative;
+    }
+    .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .about-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--sail); color: var(--white);
+      padding: 1.8rem 1.5rem; text-align: center; min-width: 130px;
+    }
+    .about-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 400; line-height: 1;
+    }
+    .about-badge-text {
+      font-size: 0.58rem; letter-spacing: 0.15em;
+      text-transform: uppercase; margin-top: 0.25rem; opacity: 0.85;
+    }
+    .about-content .label { margin-bottom: 1.5rem; }
+    .about-title {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      margin-bottom: 1.5rem; line-height: 1.2;
+    }
+    .about-title em { font-style: italic; color: var(--sail); }
+    .about-text {
+      font-size: 0.9rem; color: var(--ink-soft);
+      line-height: 1.95; margin-bottom: 1rem;
+    }
+    .about-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-style: italic;
+      color: var(--sail); margin-top: 2rem;
+    }
+    .about-role {
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--ink-faint);
+    }
+
+    /* ================================================
+       SERVICES INTRO
+    ================================================ */
+    .services-intro { background: var(--paper); text-align: center; }
+    .services-intro-title {
+      font-size: clamp(2.2rem, 4vw, 3.5rem); margin-bottom: 1rem;
+    }
+    .services-intro-sub {
+      font-size: 0.9rem; color: var(--ink-soft); max-width: 520px; margin: 0 auto 3rem;
+    }
+    .services-tabs {
+      display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+      border: 1px solid var(--paper-dark); display: inline-flex;
+    }
+    .tab-btn {
+      padding: 0.75rem 2rem;
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      background: transparent; border: none; cursor: pointer;
+      color: var(--ink-soft); font-family: 'DM Sans', sans-serif;
+      border-right: 1px solid var(--paper-dark);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active, .tab-btn:hover { background: var(--ink); color: var(--white); }
+
+    /* ================================================
+       PORTRAIT SECTION
+    ================================================ */
+    .portrait-section { background: var(--white); }
+    .section-title-block { margin-bottom: 4rem; }
+    .section-title-block h2 { font-size: clamp(2rem, 3.5vw, 3rem); margin-top: 0.8rem; }
+    .section-title-block h2 em { font-style: italic; color: var(--sail); }
+
+    /* Portrait Cards */
+    .portrait-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-dark);
+    }
+    .portrait-card {
+      background: var(--white); padding: 2.8rem 2.2rem;
+      position: relative; overflow: hidden;
+      transition: background 0.35s ease;
+    }
+    .portrait-card::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--sail); transform: scaleX(0);
+      transform-origin: left; transition: transform 0.4s ease;
+    }
+    .portrait-card:hover { background: var(--paper); }
+    .portrait-card:hover::after { transform: scaleX(1); }
+    .portrait-card.featured { background: var(--sail); color: var(--white); }
+    .portrait-card.featured .card-label,
+    .portrait-card.featured .card-price-unit,
+    .portrait-card.featured .card-desc,
+    .portrait-card.featured .card-feature { color: rgba(255,255,255,0.75); }
+    .portrait-card.featured::after { background: var(--white); }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase;
+      background: var(--sail-bg); color: var(--sail);
+      padding: 0.25rem 0.7rem; margin-bottom: 1.5rem;
+    }
+    .portrait-card.featured .card-badge {
+      background: rgba(255,255,255,0.2); color: var(--white);
+    }
+    .card-label {
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 0.5rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 400; margin-bottom: 1rem; line-height: 1.2;
+    }
+    .card-desc {
+      font-size: 0.82rem; color: var(--ink-soft);
+      line-height: 1.85; margin-bottom: 1.5rem;
+    }
+    .card-features { list-style: none; margin-bottom: 2rem; }
+    .card-feature {
+      font-size: 0.78rem; color: var(--ink-soft);
+      padding: 0.45rem 0; border-bottom: 1px solid var(--paper-dark);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .portrait-card.featured .card-feature { border-color: rgba(255,255,255,0.2); }
+    .card-feature::before {
+      content: ''; width: 14px; height: 1px;
+      background: var(--sail); flex-shrink: 0;
+    }
+    .portrait-card.featured .card-feature::before { background: rgba(255,255,255,0.6); }
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 400;
+    }
+    .card-price-unit {
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      color: var(--ink-faint); margin-left: 0.3rem;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ================================================
+       SOLARA: HER VOYAGE
+    ================================================ */
+    .solara-section { background: var(--paper); overflow: hidden; }
+    .solara-header {
+      text-align: center; margin-bottom: 5rem;
+    }
+    .solara-header .label { justify-content: center; margin-bottom: 1.2rem; }
+    .solara-header .label::before { display: none; }
+    .solara-eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--sail); margin-bottom: 0.5rem;
+    }
+    .solara-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.05; margin-bottom: 1rem;
+    }
+    .solara-title em { font-style: italic; color: var(--sail); }
+    .solara-sub {
+      font-size: 0.92rem; color: var(--ink-soft);
+      max-width: 560px; margin: 0 auto; line-height: 1.85;
+    }
+
+    .solara-tiers {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      background: var(--paper-dark);
+    }
+    .solara-tier {
+      background: var(--white); padding: 3rem 2.5rem;
+      position: relative;
+    }
+    .solara-tier-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem; font-weight: 400;
+      color: rgba(124,106,86,0.08); line-height: 1;
+      position: absolute; top: 1.5rem; right: 1.5rem;
+    }
+    .tier-icon {
+      width: 48px; height: 48px;
+      border: 1px solid var(--sail-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.8rem; font-size: 1.2rem;
+    }
+    .tier-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-style: italic;
+      margin-bottom: 0.3rem;
+    }
+    .tier-subtitle {
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--sail); margin-bottom: 1.2rem;
+    }
+    .tier-desc {
+      font-size: 0.82rem; color: var(--ink-soft);
+      line-height: 1.85; margin-bottom: 1.5rem;
+    }
+    .tier-specs { list-style: none; margin-bottom: 2rem; }
+    .tier-spec {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      font-size: 0.78rem; color: var(--ink-soft);
+      padding: 0.4rem 0; border-bottom: 1px solid var(--paper-dark);
+    }
+    .tier-spec-icon { color: var(--sail); flex-shrink: 0; margin-top: 0.1rem; font-size: 0.9rem; }
+    .tier-price {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+    }
+    .tier-price-note {
+      font-size: 0.6rem; letter-spacing: 0.1em; color: var(--ink-faint);
+      text-transform: uppercase; display: block; margin-top: 0.2rem;
+    }
+
+    /* ================================================
+       FASHION
+    ================================================ */
+    .fashion-section { background: var(--white); }
+    .fashion-grid {
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+    .fashion-gallery {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .fashion-slot {
+      background: var(--paper);
+      aspect-ratio: 2/3; overflow: hidden; position: relative;
+    }
+    .fashion-slot:first-child {
+      grid-column: 1/-1; aspect-ratio: 16/9;
+    }
+    .fashion-slot img { width: 100%; height: 100%; object-fit: cover; }
+    .fashion-content .label { margin-bottom: 1.2rem; }
+    .fashion-content h2 {
+      font-size: clamp(2rem, 3vw, 2.8rem); margin-bottom: 1.2rem;
+    }
+    .fashion-content h2 em { font-style: italic; color: var(--sail); }
+    .fashion-text { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.9; margin-bottom: 1rem; }
+    .fashion-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; }
+    .tag {
+      font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+      border: 1px solid var(--paper-dark); padding: 0.35rem 0.9rem;
+      color: var(--ink-soft);
+    }
+    .fashion-price-block {
+      background: var(--paper); padding: 1.5rem;
+      border-left: 3px solid var(--sail);
+    }
+    .fashion-price-label {
+      font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 0.3rem;
+    }
+    .fashion-price-val {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem;
+    }
+
+    /* ================================================
+       BOUDOIR
+    ================================================ */
+    .boudoir-section { background: var(--paper); }
+    .boudoir-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 6rem; align-items: center;
+    }
+    .boudoir-content .label { margin-bottom: 1.2rem; }
+    .boudoir-content h2 {
+      font-size: clamp(2rem, 3vw, 2.8rem); margin-bottom: 1.2rem;
+    }
+    .boudoir-content h2 em { font-style: italic; color: var(--sail); }
+    .boudoir-text { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.9; margin-bottom: 1rem; }
+    .boudoir-pillars {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: var(--paper-dark); margin: 2rem 0;
+    }
+    .pillar {
+      background: var(--white); padding: 1.5rem;
+    }
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-style: italic; margin-bottom: 0.35rem;
+    }
+    .pillar-desc {
+      font-size: 0.75rem; color: var(--ink-soft); line-height: 1.7;
+    }
+    .boudoir-gallery {
+      display: grid; grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr; gap: 4px;
+    }
+    .boudoir-slot {
+      background: var(--paper-dark); aspect-ratio: 1; overflow: hidden;
+    }
+    .boudoir-slot:first-child { grid-row: 1/-1; aspect-ratio: auto; }
+    .boudoir-slot img { width: 100%; height: 100%; object-fit: cover; }
+    .boudoir-price-block {
+      background: var(--white); padding: 1.5rem;
+      border-left: 3px solid var(--sail);
+    }
+    .boudoir-disclaimer {
+      font-size: 0.72rem; color: var(--ink-faint);
+      margin-top: 0.8rem; font-style: italic;
+    }
+
+    /* ================================================
+       PORTFOLIO GALLERY
+    ================================================ */
+    .portfolio-section { background: var(--white); }
+    .portfolio-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 3rem;
+    }
+    .portfolio-filter {
+      display: flex; gap: 0; border: 1px solid var(--paper-dark);
+    }
+    .filter-btn {
+      padding: 0.6rem 1.4rem;
+      font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+      background: transparent; border: none; cursor: pointer;
+      color: var(--ink-soft); font-family: 'DM Sans', sans-serif;
+      border-right: 1px solid var(--paper-dark);
+      transition: all 0.3s ease;
+    }
+    .filter-btn:last-child { border-right: none; }
+    .filter-btn.active, .filter-btn:hover { background: var(--ink); color: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .gallery-item {
+      background: var(--paper);
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    .gallery-aspect { aspect-ratio: 4/3; }
+    .gallery-item:nth-child(1) .gallery-aspect,
+    .gallery-item:nth-child(5) .gallery-aspect { aspect-ratio: 16/9; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(28,25,23,0.7) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.4s ease;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-label {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; color: var(--white); font-size: 1rem;
+    }
+    .gallery-cat {
+      font-size: 0.58rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--sail-light);
+      display: block; margin-bottom: 0.2rem;
+    }
+
+    /* ================================================
+       PRICING SUMMARY
+    ================================================ */
+    .pricing-section { background: var(--paper); }
+    .pricing-title-block { text-align: center; margin-bottom: 4rem; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+      background: var(--paper-dark); border: 1px solid var(--paper-dark);
+      margin-bottom: 2rem;
+    }
+    .pricing-row {
+      background: var(--white); padding: 1.8rem 2.2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pricing-row:hover { background: var(--paper); }
+    .pricing-service-name {
+      font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    }
+    .pricing-service-cat {
+      font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--ink-faint); display: block; margin-bottom: 0.15rem;
+    }
+    .pricing-amount {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem;
+      color: var(--sail); white-space: nowrap;
+    }
+    .pricing-amount small {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem; color: var(--ink-faint);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-left: 0.3rem;
+    }
+    .pricing-note {
+      text-align: center; font-size: 0.8rem;
+      color: var(--ink-soft); line-height: 1.8; max-width: 560px; margin: 0 auto 2rem;
+    }
+
+    /* ================================================
+       FAQ
+    ================================================ */
+    .faq-section { background: var(--white); }
+    .faq-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start;
+    }
+    .faq-aside h2 { font-size: clamp(2rem, 3vw, 2.8rem); margin-bottom: 1rem; }
+    .faq-aside h2 em { font-style: italic; color: var(--sail); }
+    .faq-aside p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.85; }
+    .faq-list { display: flex; flex-direction: column; gap: 1px; }
+    .faq-item {
+      background: var(--paper); border-bottom: 1px solid var(--paper-dark);
+    }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none;
+      padding: 1.4rem 1.5rem; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      font-weight: 400; color: var(--ink);
+    }
+    .faq-q:hover { color: var(--sail); }
+    .faq-icon {
+      font-size: 1.2rem; color: var(--sail); flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 1.5rem;
+      font-size: 0.83rem; color: var(--ink-soft); line-height: 1.85;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 1.5rem 1.4rem; }
+
+    /* ================================================
+       CONTACT
+    ================================================ */
+    .contact-section { background: var(--paper); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start;
+    }
+    .contact-info .label { margin-bottom: 1.2rem; }
+    .contact-info h2 { font-size: clamp(2rem, 3vw, 2.8rem); margin-bottom: 1rem; }
+    .contact-info h2 em { font-style: italic; color: var(--sail); }
+    .contact-info p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.85; margin-bottom: 2rem; }
+    .contact-details { list-style: none; margin-bottom: 2rem; }
+    .contact-detail-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid var(--paper-dark);
+    }
+    .contact-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--sail-bg); display: flex; align-items: center;
+      justify-content: center; font-size: 0.9rem;
+    }
+    .contact-detail-label {
+      font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 0.15rem;
+    }
+    .contact-detail-val { font-size: 0.88rem; }
+    .contact-socials { display: flex; gap: 0.7rem; }
+    .social-link {
+      width: 40px; height: 40px; border: 1px solid var(--paper-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--ink-soft);
+      transition: all 0.3s ease;
+    }
+    .social-link:hover { border-color: var(--sail); color: var(--sail); background: var(--sail-bg); }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label {
+      font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .form-input, .form-select, .form-textarea {
+      background: var(--white); border: 1px solid var(--paper-dark);
+      color: var(--ink); padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 300;
+      outline: none; transition: border-color 0.3s ease; border-radius: var(--radius);
+      appearance: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--sail);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--ink-faint); }
+    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-note {
+      font-size: 0.72rem; color: var(--ink-faint); font-style: italic;
+    }
+    .form-success {
+      display: none; background: var(--sail-bg);
+      border-left: 3px solid var(--sail);
+      padding: 1rem 1.2rem; font-size: 0.82rem; color: var(--sail);
+    }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    footer {
+      background: var(--ink); color: var(--white);
+      padding: 4rem 2.5rem 2.5rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 4rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 2rem;
+    }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; letter-spacing: 0.1em; margin-bottom: 0.5rem;
+    }
+    .footer-brand-name span { color: var(--sail-light); }
+    .footer-tagline {
+      font-size: 0.75rem; font-style: italic;
+      color: rgba(255,255,255,0.45); margin-bottom: 1.2rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .footer-brand-desc {
+      font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.8;
+    }
+    .footer-col-title {
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 1.2rem;
+    }
+    .footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links-list a {
+      font-size: 0.82rem; color: rgba(255,255,255,0.55);
+      transition: color 0.3s ease;
+    }
+    .footer-links-list a:hover { color: var(--sail-light); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.68rem; color: rgba(255,255,255,0.3); }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { font-size: 0.65rem; color: rgba(255,255,255,0.3); transition: color 0.3s ease; }
+    .footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ================================================
+       RESPONSIVE
+    ================================================ */
+    @media (max-width: 1024px) {
+      .about-grid, .fashion-grid, .boudoir-grid, .contact-grid, .faq-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { order: -1; }
+      .portrait-cards, .solara-tiers { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-ham { display: flex; }
+      .hero-photos { display: none; }
+      .hero-mask { display: none; }
+      .hero-content { max-width: 100%; }
+      .container { padding: 0 1.5rem; }
+      .section-pad { padding: 5rem 0; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(5) { grid-column: span 1; }
+      .gallery-aspect { aspect-ratio: 1; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .boudoir-pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       NAVIGATION
+  ================================================ -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Black <span>Sail</span></a>
+    <ul class="nav-links">
+      <li><a href="#portrait">Portrait</a></li>
+      <li><a href="#solara">Solara</a></li>
+      <li><a href="#fashion">Fashion</a></li>
+      <li><a href="#boudoir">Boudoir</a></li>
+      <li><a href="#portfolio">Gallery</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact" class="nav-book">Book a Session</a></li>
+    </ul>
+    <div class="nav-ham" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ================================================
+       HERO
+  ================================================ -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-circle"></div>
+
+    <!-- 👉 EDIT: Replace these 4 divs with <img> tags pointing to your best photos -->
+    <!-- Example: <img src="your-photo.jpg" alt="Portrait session"> -->
+    <div class="hero-photos">
+      <div class="hero-photo-slot">
+        <div class="photo-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p>Your photo here</p>
+        </div>
+      </div>
+      <div class="hero-photo-slot">
+        <div class="photo-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p>Your photo here</p>
+        </div>
+      </div>
+      <div class="hero-photo-slot">
+        <div class="photo-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p>Your photo here</p>
+        </div>
+      </div>
+      <div class="hero-photo-slot">
+        <div class="photo-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p>Your photo here</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-mask"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tag fade-up">
+          <span class="label">Dhaka, Bangladesh — Worldwide</span>
+        </div>
+        <h1 class="hero-title fade-up delay-1">
+          Every voyage.<br />Every <em>soul.</em><br />Every frame.
+        </h1>
+        <!-- 👉 EDIT: Tagline / subheading below -->
+        <p class="hero-sub fade-up delay-2 editable">
+          Black Sail is a fine art photography studio rooted in Dhaka and unbound by geography. We craft portraits, fashion, and boudoir stories that are deeply personal — and unforgettable.
+        </p>
+        <div class="hero-actions fade-up delay-3">
+          <a href="#portfolio" class="btn btn-dark">Explore the Work</a>
+          <a href="#contact" class="btn btn-outline">Book a Session</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-bar"></div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       ABOUT
+  ================================================ -->
+  <section class="about section-pad" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual fade-up">
+          <!-- 👉 EDIT: Replace with your photo. Uncomment the <img> tag below. -->
+          <!-- <img src="your-portrait-photo.jpg" alt="Your Name — Black Sail Photography"> -->
+          <div class="about-img-wrap">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <p>Your portrait photo</p>
+            </div>
+          </div>
+          <div class="about-badge">
+            <!-- 👉 EDIT: Change to your years of experience -->
+            <div class="about-badge-num editable">5+</div>
+            <div class="about-badge-text">Years of<br />Experience</div>
+          </div>
+        </div>
+
+        <div class="about-content fade-up delay-2">
+          <span class="label">The Artist Behind the Lens</span>
+          <h2 class="about-title">Crafting stories,<br />not just <em>photographs.</em></h2>
+
+          <!-- 👉 EDIT: Replace with your own bio — your story, your passion, your journey -->
+          <p class="about-text editable">
+            [YOUR NAME] is a Dhaka-based photographer with a deep belief that every person carries a story worth telling — and every story deserves a frame that does it justice. Black Sail was born from that belief.
+          </p>
+          <p class="about-text editable">
+            [Add 2–3 sentences about what drew you to photography, what makes your work different, and what clients experience when they work with you.]
+          </p>
+          <p class="about-text editable">
+            Based in Dhaka and available worldwide — because the best stories don't stay in one place.
+          </p>
+
+          <!-- 👉 EDIT: Your name and title -->
+          <div class="about-name editable">[Your Name]</div>
+          <div class="about-role editable">Founder & Lead Photographer, Black Sail</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ================================================
+       PORTRAIT SECTION
+  ================================================ -->
+  <section class="portrait-section section-pad" id="portrait">
+    <div class="container">
+      <div class="section-title-block fade-up">
+        <span class="label">Portrait Photography</span>
+        <h2>Faces. Feelings. <em>Truth.</em></h2>
+        <p style="font-size:0.88rem;color:var(--ink-soft);max-width:500px;margin-top:1rem;line-height:1.85;">
+          Portrait sessions at Black Sail go beyond the surface. Whether it's a relaxed outdoor moment or a polished corporate presence — we capture who you actually are.
+        </p>
+      </div>
+
+      <div class="portrait-cards">
+        <!-- BASIC -->
+        <div class="portrait-card fade-up delay-1">
+          <div class="card-badge">Most Popular</div>
+          <div class="card-label">Portrait</div>
+          <div class="card-title">Basic Session</div>
+          <!-- 👉 EDIT: Description of Basic portrait session -->
+          <p class="card-desc editable">
+            Outdoor lifestyle portraits — candid, relaxed, and completely you. Shot in natural light across Dhaka's most expressive locations. Perfect for personal branding, social media, and anyone who wants to feel seen.
+          </p>
+          <ul class="card-features">
+            <!-- 👉 EDIT: Add or change the features/inclusions below -->
+            <li class="card-feature editable">Outdoor location session</li>
+            <li class="card-feature editable">Candid + directed poses</li>
+            <li class="card-feature editable">Natural light, lifestyle feel</li>
+            <li class="card-feature editable">Edited digital gallery delivered</li>
+            <li class="card-feature editable">1 outfit change included</li>
+          </ul>
+          <div>
+            <!-- 👉 EDIT: Starting price for Basic -->
+            <span class="card-price editable">৳3,000</span>
+            <span class="card-price-unit">/ hour · starting from</span>
+          </div>
+        </div>
+
+        <!-- CORPORATE -->
+        <div class="portrait-card fade-up delay-2">
+          <div class="card-badge">Professional</div>
+          <div class="card-label">Portrait</div>
+          <div class="card-title">Corporate Session</div>
+          <!-- 👉 EDIT: Description of Corporate session -->
+          <p class="card-desc editable">
+            From LinkedIn headshots to full executive brand portraits and team photography — Black Sail brings a cinematic quality to professional imagery. Your brand deserves to look as good as it performs.
+          </p>
+          <ul class="card-features">
+            <!-- 👉 EDIT: Corporate session inclusions -->
+            <li class="card-feature editable">Studio or on-location options</li>
+            <li class="card-feature editable">LinkedIn & executive headshots</li>
+            <li class="card-feature editable">Team / group sessions available</li>
+            <li class="card-feature editable">Brand-aligned visual direction</li>
+            <li class="card-feature editable">Fast turnaround available</li>
+          </ul>
+          <div>
+            <!-- 👉 EDIT: Corporate pricing -->
+            <span class="card-price editable">৳[PRICE]</span>
+            <span class="card-price-unit">/ session · starting from</span>
+          </div>
+        </div>
+
+        <!-- SOLARA TEASER -->
+        <div class="portrait-card featured fade-up delay-3">
+          <div class="card-badge">Flagship Exclusive</div>
+          <div class="card-label">Portrait Series</div>
+          <div class="card-title">Solara: Her Voyage</div>
+          <p class="card-desc">
+            Our most exclusive offering. A destination portrait series where your story becomes a visual narrative — crafted through every detail, every location, every frame.
+          </p>
+          <ul class="card-features">
+            <li class="card-feature">Destination-based sessions</li>
+            <li class="card-feature">Full story & concept development</li>
+            <li class="card-feature">3 exclusive tiers available</li>
+            <li class="card-feature">Cinematic, editorial quality</li>
+            <li class="card-feature">Limited bookings per season</li>
+          </ul>
+          <div>
+            <span class="card-price">Custom</span>
+            <span class="card-price-unit">— enquire below</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SOLARA: HER VOYAGE
+  ================================================ -->
+  <section class="solara-section section-pad" id="solara">
+    <div class="container">
+      <div class="solara-header fade-up">
+        <div class="solara-eyebrow">A Black Sail Exclusive Series</div>
+        <h2 class="solara-title">Solara:<br /><em>Her Voyage</em></h2>
+        <!-- 👉 EDIT: Solara intro description -->
+        <p class="solara-sub editable">
+          A destination portrait series like nothing else in Bangladesh. Solara is not a photoshoot — it is a voyage. Every journey is custom-crafted: the location, the light, the story, the woman. Three tiers. Each one unforgettable.
+        </p>
+      </div>
+
+      <div class="solara-tiers">
+
+        <!-- TIER 1: EMBER -->
+        <div class="solara-tier fade-up delay-1">
+          <div class="solara-tier-num">I</div>
+          <div class="tier-icon">✦</div>
+          <div class="tier-name">Solara Ember</div>
+          <div class="tier-subtitle">One Day · One Location · One Story</div>
+          <!-- 👉 EDIT: Ember description -->
+          <p class="tier-desc editable">
+            An intimate one-day destination session at a single, carefully chosen location. Just you and the photographer — no distractions, only presence. For the woman who wants a deeply personal story told in a single, powerful chapter.
+          </p>
+          <ul class="tier-specs">
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> Solo photographer (no team)</li>
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> 4 hours — or split 2 + 2 hours</li>
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> Single destination location</li>
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> Full concept & styling guidance</li>
+            <!-- 👉 EDIT: Add more inclusions -->
+            <li class="tier-spec editable"><span class="tier-spec-icon">◎</span> [Add inclusion]</li>
+          </ul>
+          <div>
+            <!-- 👉 EDIT: Ember pricing -->
+            <div class="tier-price editable">৳[PRICE]</div>
+            <span class="tier-price-note">Travel & accommodation extra · Custom quote</span>
+          </div>
+        </div>
+
+        <!-- TIER 2: TIDE -->
+        <div class="solara-tier fade-up delay-2">
+          <div class="solara-tier-num">II</div>
+          <div class="tier-icon">🌊</div>
+          <div class="tier-name">Solara Tide</div>
+          <div class="tier-subtitle">Two Days · Multiple Locations · Deeper Narrative</div>
+          <!-- 👉 EDIT: Tide description -->
+          <p class="tier-desc editable">
+            A two-day journey across multiple locations with a photographer and associate. Artificial light setups allow for cinematic imagery at any hour. For the woman whose story has more than one dimension.
+          </p>
+          <ul class="tier-specs">
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> Photographer + associate</li>
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> Artificial light setup included</li>
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> 4 hours — or split 2 + 2 hours</li>
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> Multiple locations across 2 days</li>
+            <!-- 👉 EDIT: Add more inclusions -->
+            <li class="tier-spec editable"><span class="tier-spec-icon">◎</span> [Add inclusion]</li>
+          </ul>
+          <div>
+            <!-- 👉 EDIT: Tide pricing -->
+            <div class="tier-price editable">৳[PRICE]</div>
+            <span class="tier-price-note">Travel & accommodation extra · Custom quote</span>
+          </div>
+        </div>
+
+        <!-- TIER 3: ECLIPSE -->
+        <div class="solara-tier fade-up delay-3">
+          <div class="solara-tier-num">III</div>
+          <div class="tier-icon">🌑</div>
+          <div class="tier-name">Solara Eclipse</div>
+          <div class="tier-subtitle">3+ Days · Full Production · Cinematic Experience</div>
+          <!-- 👉 EDIT: Eclipse description -->
+          <p class="tier-desc editable">
+            The ultimate Black Sail experience. Three or more days, fully produced — with a photographer, associate, and choreographer working in harmony. Every movement, every frame, every moment is intentional. This is not a session. This is a film.
+          </p>
+          <ul class="tier-specs">
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> Photographer + associate + choreographer</li>
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> Full 6-hour production sessions</li>
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> 3+ destination days</li>
+            <li class="tier-spec"><span class="tier-spec-icon">◎</span> Cinematic movement direction</li>
+            <!-- 👉 EDIT: Add more inclusions -->
+            <li class="tier-spec editable"><span class="tier-spec-icon">◎</span> [Add inclusion]</li>
+          </ul>
+          <div>
+            <!-- 👉 EDIT: Eclipse pricing -->
+            <div class="tier-price editable">৳[PRICE]</div>
+            <span class="tier-price-note">Fully custom · Enquire for quote</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align:center;margin-top:3rem;" class="fade-up">
+        <p style="font-size:0.82rem;color:var(--ink-soft);margin-bottom:1.5rem;">
+          Solara: Her Voyage accepts limited clients per season. Each voyage is one-of-a-kind.
+        </p>
+        <a href="#contact" class="btn btn-dark">Enquire About Solara</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       FASHION
+  ================================================ -->
+  <section class="fashion-section section-pad" id="fashion">
+    <div class="container">
+      <div class="fashion-grid">
+        <div class="fashion-gallery fade-up">
+          <!-- 👉 EDIT: Replace photo-placeholder divs with <img src="..."> tags -->
+          <div class="fashion-slot">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <p>Fashion hero photo</p>
+            </div>
+          </div>
+          <div class="fashion-slot">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <p>Fashion photo 2</p>
+            </div>
+          </div>
+          <div class="fashion-slot">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <p>Fashion photo 3</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fashion-content fade-up delay-2">
+          <span class="label">Fashion Photography</span>
+          <h2>Editorial <em>& Lifestyle.</em></h2>
+          <!-- 👉 EDIT: Fashion description -->
+          <p class="fashion-text editable">
+            Black Sail's fashion work lives at the intersection of editorial strength and lifestyle authenticity. Whether you're launching a brand, building a lookbook, or creating campaign imagery — we bring a cinematic eye to every garment, every movement, every look.
+          </p>
+          <p class="fashion-text editable">
+            [Add a second paragraph about your fashion work — brands you've worked with, your approach to working with designers or models, what makes your fashion photography distinctive.]
+          </p>
+          <div class="fashion-tags">
+            <!-- 👉 EDIT: Add or change tags to reflect your fashion specialties -->
+            <span class="tag editable">Lookbooks</span>
+            <span class="tag editable">Brand Campaigns</span>
+            <span class="tag editable">Editorial</span>
+            <span class="tag editable">E-commerce</span>
+            <span class="tag editable">Model Portfolios</span>
+            <span class="tag editable">Lifestyle Fashion</span>
+          </div>
+          <div class="fashion-price-block">
+            <div class="fashion-price-label">Starting From</div>
+            <!-- 👉 EDIT: Fashion starting price -->
+            <div class="fashion-price-val editable">৳[PRICE] <span style="font-size:0.7rem;color:var(--ink-faint);font-family:'DM Sans',sans-serif;">/ session</span></div>
+          </div>
+          <div style="margin-top:1.5rem;">
+            <a href="#contact" class="btn btn-dark">Book Fashion Session</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       BOUDOIR
+  ================================================ -->
+  <section class="boudoir-section section-pad" id="boudoir">
+    <div class="container">
+      <div class="boudoir-grid">
+        <div class="boudoir-content fade-up">
+          <span class="label">Boudoir Photography</span>
+          <h2>Intimate. <em>Empowering.</em><br />Entirely yours.</h2>
+          <!-- 👉 EDIT: Boudoir description -->
+          <p class="boudoir-text editable">
+            Boudoir at Black Sail is a deeply personal experience. It is not about a standard look — it is about you. Every session is approached with elegance, sensitivity, and a complete understanding of what makes you feel powerful in your own skin.
+          </p>
+          <p class="boudoir-text editable">
+            Your comfort is the foundation of every frame. From the first consultation to the final image, the experience is entirely client-centered — and entirely confidential.
+          </p>
+          <div class="boudoir-pillars">
+            <div class="pillar">
+              <div class="pillar-title">Elegant & Tasteful</div>
+              <p class="pillar-desc">Classic, refined boudoir with timeless composition and soft light.</p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Artistic & Editorial</div>
+              <p class="pillar-desc">Fashion-forward boudoir with strong visual storytelling.</p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Intimate & Personal</div>
+              <p class="pillar-desc">Deeply client-centered — your vision, your comfort, your story.</p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Fully Confidential</div>
+              <p class="pillar-desc">Complete privacy guaranteed. Your images belong only to you.</p>
+            </div>
+          </div>
+          <div class="boudoir-price-block">
+            <div class="fashion-price-label">Starting From</div>
+            <!-- 👉 EDIT: Boudoir starting price -->
+            <div class="fashion-price-val editable">৳[PRICE] <span style="font-size:0.7rem;color:var(--ink-faint);font-family:'DM Sans',sans-serif;">/ session</span></div>
+            <p class="boudoir-disclaimer">All boudoir enquiries are handled with full discretion. Sessions by appointment only.</p>
+          </div>
+          <div style="margin-top:1.5rem;">
+            <a href="#contact" class="btn btn-dark">Enquire Privately</a>
+          </div>
+        </div>
+
+        <div class="boudoir-gallery fade-up delay-2">
+          <!-- 👉 EDIT: Replace with your boudoir photos -->
+          <div class="boudoir-slot">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <p>Boudoir photo 1</p>
+            </div>
+          </div>
+          <div class="boudoir-slot">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <p>Photo 2</p>
+            </div>
+          </div>
+          <div class="boudoir-slot">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <p>Photo 3</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       PORTFOLIO GALLERY
+  ================================================ -->
+  <section class="portfolio-section section-pad" id="portfolio">
+    <div class="container">
+      <div class="portfolio-header">
+        <div>
+          <span class="label">Selected Works</span>
+          <h2 style="font-size:clamp(2rem,3vw,2.8rem);margin-top:0.6rem;">The <em>Gallery</em></h2>
+        </div>
+        <div class="portfolio-filter">
+          <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+          <button class="filter-btn" onclick="filterGallery('portrait', this)">Portrait</button>
+          <button class="filter-btn" onclick="filterGallery('solara', this)">Solara</button>
+          <button class="filter-btn" onclick="filterGallery('fashion', this)">Fashion</button>
+          <button class="filter-btn" onclick="filterGallery('boudoir', this)">Boudoir</button>
+        </div>
+      </div>
+
+      <!-- 👉 EDIT: Replace photo-placeholder divs with real <img> tags.
+           Each gallery-item has a data-cat attribute for filtering.
+           Change data-cat to: portrait, solara, fashion, or boudoir
+           Change gallery-label to the title of the image/session
+           Change gallery-cat to the category name -->
+      <div class="gallery-grid" id="galleryGrid">
+
+        <div class="gallery-item" data-cat="portrait">
+          <div class="gallery-aspect">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <!-- 👉 EDIT: Replace above with: <img src="photo1.jpg" alt="Portrait session"> -->
+            </div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <!-- 👉 EDIT: Session name & category -->
+              <span class="gallery-cat editable">Portrait</span>
+              <div class="gallery-label editable">[Session Name]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="fashion">
+          <div class="gallery-aspect">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <span class="gallery-cat editable">Fashion</span>
+              <div class="gallery-label editable">[Session Name]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="boudoir">
+          <div class="gallery-aspect">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <span class="gallery-cat editable">Boudoir</span>
+              <div class="gallery-label editable">[Session Name]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="solara">
+          <div class="gallery-aspect">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <span class="gallery-cat editable">Solara: Her Voyage</span>
+              <div class="gallery-label editable">[Session Name]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="portrait">
+          <div class="gallery-aspect">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <span class="gallery-cat editable">Portrait</span>
+              <div class="gallery-label editable">[Session Name]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="fashion">
+          <div class="gallery-aspect">
+            <div class="photo-placeholder" style="height:100%">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <span class="gallery-cat editable">Fashion</span>
+              <div class="gallery-label editable">[Session Name]</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- 👉 EDIT: Add more gallery-item blocks above to add more photos -->
+    </div>
+  </section>
+
+  <!-- ================================================
+       PRICING SUMMARY
+  ================================================ -->
+  <section class="pricing-section section-pad" id="pricing">
+    <div class="container">
+      <div class="pricing-title-block fade-up">
+        <span class="label" style="justify-content:center;">
+          <span style="width:24px;height:1px;background:var(--sail);display:inline-block;"></span>
+          Transparent Pricing
+        </span>
+        <h2 style="font-size:clamp(2rem,3.5vw,3rem);margin-top:0.8rem;">Investment in <em>your story</em></h2>
+        <p style="font-size:0.88rem;color:var(--ink-soft);max-width:480px;margin:1rem auto 0;line-height:1.85;">
+          Every session is an investment in imagery that lasts. Prices reflect the craft, the time, and the complete experience — before, during, and after the shoot.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-row fade-up">
+          <div>
+            <span class="pricing-service-cat">Portrait</span>
+            <div class="pricing-service-name">Basic Session</div>
+          </div>
+          <!-- 👉 EDIT: Pricing amounts below -->
+          <div class="pricing-amount editable">৳3,000 <small>/ hour · from</small></div>
+        </div>
+        <div class="pricing-row fade-up delay-1">
+          <div>
+            <span class="pricing-service-cat">Portrait</span>
+            <div class="pricing-service-name">Corporate Session</div>
+          </div>
+          <div class="pricing-amount editable">৳[PRICE] <small>/ session · from</small></div>
+        </div>
+        <div class="pricing-row fade-up delay-2">
+          <div>
+            <span class="pricing-service-cat">Fashion</span>
+            <div class="pricing-service-name">Fashion Session</div>
+          </div>
+          <div class="pricing-amount editable">৳[PRICE] <small>/ session · from</small></div>
+        </div>
+        <div class="pricing-row fade-up delay-3">
+          <div>
+            <span class="pricing-service-cat">Boudoir</span>
+            <div class="pricing-service-name">Boudoir Session</div>
+          </div>
+          <div class="pricing-amount editable">৳[PRICE] <small>/ session · from</small></div>
+        </div>
+        <div class="pricing-row fade-up">
+          <div>
+            <span class="pricing-service-cat">Solara: Her Voyage</span>
+            <div class="pricing-service-name">Solara Ember</div>
+          </div>
+          <div class="pricing-amount editable">৳[PRICE] <small>custom · from</small></div>
+        </div>
+        <div class="pricing-row fade-up delay-1">
+          <div>
+            <span class="pricing-service-cat">Solara: Her Voyage</span>
+            <div class="pricing-service-name">Solara Tide</div>
+          </div>
+          <div class="pricing-amount editable">৳[PRICE] <small>custom · from</small></div>
+        </div>
+        <div class="pricing-row fade-up delay-2" style="grid-column:1/-1;background:var(--sail-bg);">
+          <div>
+            <span class="pricing-service-cat">Solara: Her Voyage — Flagship</span>
+            <div class="pricing-service-name" style="font-size:1.3rem;">Solara Eclipse</div>
+          </div>
+          <div class="pricing-amount" style="color:var(--sail);font-size:1.5rem;">Custom Quote</div>
+        </div>
+      </div>
+
+      <!-- 👉 EDIT: Pricing notes / terms -->
+      <p class="pricing-note editable">
+        All prices are starting rates. Final pricing depends on session length, location, number of edited images, and deliverables. Travel outside Dhaka is charged separately. A 30% advance secures your booking. Full payment is due before image delivery.
+      </p>
+      <div style="text-align:center;">
+        <a href="#contact" class="btn btn-dark">Get a Custom Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       FAQ
+  ================================================ -->
+  <section class="faq-section section-pad" id="faq">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="faq-aside fade-up">
+          <span class="label" style="margin-bottom:1.2rem;">Common Questions</span>
+          <h2>Questions<br /><em>answered.</em></h2>
+          <p style="margin-top:1rem;">
+            Don't see what you're looking for? Send a message — we respond to every enquiry personally.
+          </p>
+          <div style="margin-top:2rem;">
+            <a href="#contact" class="btn btn-outline">Ask a Question</a>
+          </div>
+        </div>
+
+        <div class="faq-list fade-up delay-2">
+
+          <!-- 👉 EDIT: You can change any question or answer below -->
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How do I book a session?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a editable">
+              Simply fill out the contact form below or send a WhatsApp message. We'll get back to you within 24 hours to discuss your vision, schedule, and pricing. A 30% advance secures your date.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Do you travel outside Dhaka?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a editable">
+              Absolutely — Black Sail has no boundaries. We shoot anywhere in Bangladesh and internationally. Travel and accommodation costs are charged separately and discussed transparently before booking.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How many photos will I receive?
+              <span class="faq-icon">+</span>
+            </button>
+            <!-- 👉 EDIT: Your actual delivery numbers -->
+            <div class="faq-a editable">
+              [Add your answer here — e.g. "For a Basic 1-hour session, you'll receive X fully edited images. Corporate and Solara sessions vary — exact numbers are discussed during the consultation."]
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How long until I receive my photos?
+              <span class="faq-icon">+</span>
+            </button>
+            <!-- 👉 EDIT: Your turnaround time -->
+            <div class="faq-a editable">
+              [Add your turnaround time — e.g. "Standard delivery is X–X weeks. Rush delivery is available for an additional fee."]
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              What is Solara: Her Voyage? Who is it for?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Solara is Black Sail's most exclusive portrait series — a destination-based experience designed for women who want more than a photoshoot. It's for the woman who has a story to tell, and wants it told with intention, art, and cinematic beauty. Bookings are very limited and highly personalised.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Is boudoir photography kept private?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Completely. All boudoir sessions and images are handled with full discretion. Your images will never be used, shared, or published without your explicit written permission. Your privacy is non-negotiable.
+            </div>
+          </div>
+
+          <!-- 👉 EDIT: Add more FAQ items by copying the block above -->
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       CONTACT
+  ================================================ -->
+  <section class="contact-section section-pad" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <span class="label">Get in Touch</span>
+          <h2>Let's craft<br />your <em>story.</em></h2>
+          <p>
+            Whether you have a clear vision or just a feeling — reach out. Every Black Sail session begins with a conversation.
+          </p>
+
+          <ul class="contact-details">
+            <li class="contact-detail-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <div class="contact-detail-label">Studio Location</div>
+                <!-- 👉 EDIT: Your address or area in Dhaka -->
+                <div class="contact-detail-val editable">[Your area], Dhaka, Bangladesh</div>
+              </div>
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-icon">📱</div>
+              <div>
+                <div class="contact-detail-label">WhatsApp / Phone</div>
+                <!-- 👉 EDIT: Your phone number -->
+                <div class="contact-detail-val editable">+880 [YOUR NUMBER]</div>
+              </div>
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-icon">✉️</div>
+              <div>
+                <div class="contact-detail-label">Email</div>
+                <!-- 👉 EDIT: Your email address -->
+                <div class="contact-detail-val editable">[your@email.com]</div>
+              </div>
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <div class="contact-detail-label">Response Time</div>
+                <!-- 👉 EDIT: Your typical response time -->
+                <div class="contact-detail-val editable">Within 24 hours</div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="contact-socials">
+            <!-- 👉 EDIT: Replace # with your actual social media URLs -->
+            <a href="#" class="social-link" title="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="social-link" title="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" title="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form fade-up delay-2">
+          <div class="form-success" id="formSuccess">
+            ✓ Your message has been sent! We'll be in touch within 24 hours.
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name *</label>
+              <input type="text" class="form-input" placeholder="Full name" id="formName" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone / WhatsApp *</label>
+              <input type="tel" class="form-input" placeholder="+880..." id="formPhone" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="your@email.com" id="formEmail" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Session Type *</label>
+            <select class="form-select" id="formService">
+              <option value="">— Select a service —</option>
+              <option>Portrait — Basic Session</option>
+              <option>Portrait — Corporate Session</option>
+              <option>Solara Ember</option>
+              <option>Solara Tide</option>
+              <option>Solara Eclipse</option>
+              <option>Fashion Photography</option>
+              <option>Boudoir Photography</option>
+              <option>Not sure — let's talk</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Preferred Date</label>
+              <input type="date" class="form-input" id="formDate" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location / City</label>
+              <input type="text" class="form-input" placeholder="Dhaka / Other" id="formLocation" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tell Us About Your Vision</label>
+            <textarea class="form-textarea" placeholder="What do you have in mind? Any ideas, feelings, or references you'd like to share..." id="formMessage"></textarea>
+          </div>
+
+          <p class="form-note">
+            🔒 All enquiries are handled with complete privacy. Boudoir enquiries are especially confidential.
+          </p>
+
+          <!-- 👉 EDIT: To make this form actually send emails, replace the onclick with a Google Forms link or use Formspree.io (free) -->
+          <button class="btn btn-dark" onclick="submitForm()" style="width:100%;justify-content:center;">
+            Send Enquiry →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Black <span>Sail</span></div>
+        <div class="footer-tagline">Every voyage. Every soul. Every frame.</div>
+        <!-- 👉 EDIT: Footer brand description -->
+        <p class="footer-brand-desc editable">
+          Fine art photography studio. Dhaka-based, boundary-free. Portraits, fashion & boudoir crafted with intention.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links-list">
+          <li><a href="#portrait">Portrait — Basic</a></li>
+          <li><a href="#portrait">Portrait — Corporate</a></li>
+          <li><a href="#solara">Solara: Her Voyage</a></li>
+          <li><a href="#fashion">Fashion</a></li>
+          <li><a href="#boudoir">Boudoir</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#portfolio">Gallery</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links-list">
+          <!-- 👉 EDIT: Footer contact links -->
+          <li><a href="#" class="editable">+880 [YOUR NUMBER]</a></li>
+          <li><a href="#" class="editable">[your@email.com]</a></li>
+          <li><a href="#" class="editable">Instagram</a></li>
+          <li><a href="#" class="editable">Facebook</a></li>
+          <li><a href="#contact">Book a Session</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <!-- 👉 EDIT: Update year and your name -->
+      <div class="footer-copy">© 2025 Black Sail Photography. Dhaka, Bangladesh. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================
+       JAVASCRIPT
+  ================================================ -->
+  <script>
+    // NAV scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Gallery filter
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    // Mobile menu
+    function toggleMenu(ham) {
+      const links = document.querySelector('.nav-links');
+      const isOpen = links.style.display === 'flex';
+      links.style.cssText = isOpen ? '' : 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(253,252,251,0.98);padding:2rem;gap:1.5rem;border-bottom:1px solid var(--paper-dark);z-index:199;backdrop-filter:blur(16px);';
+    }
+
+    // Form submit (basic — replace with Formspree for real sending)
+    function submitForm() {
+      const name = document.getElementById('formName').value;
+      const phone = document.getElementById('formPhone').value;
+      const service = document.getElementById('formService').value;
+      if (!name || !phone || !service) {
+        alert('Please fill in your name, phone number, and session type.');
+        return;
+      }
+      document.getElementById('formSuccess').style.display = 'block';
+      document.querySelector('.contact-form').querySelectorAll('input,select,textarea').forEach(el => el.value = '');
+      setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 6000);
+    }
+  </script>
+
+</body>
+</html>
